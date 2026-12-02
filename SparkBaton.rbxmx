@@ -4,7 +4,18 @@
 local Players = game:GetService("Players")
 
 local tool = script.Parent
-local handle = tool:WaitForChild("Handle")\nlocal core = tool:WaitForChild("PulseCore")\nlocal coreLight = core:WaitForChild("CoreLight")\n\n-- Handle is the Tool root; Tools do not support Model.PrimaryPart.\n-- Keep the dropped tool collidable, but disable handle collision while equipped.\ntool.Equipped:Connect(function()\n    handle.CanCollide = false\nend)\ntool.Unequipped:Connect(function()\n    handle.CanCollide = true\nend)
+local handle = tool:WaitForChild("Handle")
+local core = tool:WaitForChild("PulseCore")
+local coreLight = core:WaitForChild("CoreLight")
+
+-- Handle is the Tool root; Tools do not support Model.PrimaryPart.
+-- Keep the dropped tool collidable, but disable handle collision while equipped.
+tool.Equipped:Connect(function()
+    handle.CanCollide = false
+end)
+tool.Unequipped:Connect(function()
+    handle.CanCollide = true
+end)
 
 local COOLDOWN_SECONDS = 10
 local BOOST_SECONDS = 4
@@ -40,10 +51,12 @@ local function activateBaton()
     highlight.OutlineTransparency = 0.12
     highlight.Parent = character
 
-    coreLight.Brightness = 3\n    core.Material = Enum.Material.Neon
+    coreLight.Brightness = 3
+    core.Material = Enum.Material.Neon
     task.delay(0.35, function()
         if coreLight.Parent then
-            coreLight.Brightness = 1.6\n            core.Material = Enum.Material.Neon
+            coreLight.Brightness = 1.6
+            core.Material = Enum.Material.Neon
         end
     end)
 
